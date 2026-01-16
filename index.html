@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prakash Prajapati & Associates | Chartered Accountants</title>
+    <link rel="icon" type="image/webp" href="images/fevicon.webp">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* --- CSS Variables --- */
+        :root {
+            --primary-color: #0d2e5c;  /* Deep Navy */
+            --secondary-color: #c99c33; /* Gold/Bronze */
+            --accent-bg: #f4f6f9;
+            --text-dark: #212529;
+            --text-light: #6c757d;
+            
+            --spacer-lg: 6rem;
+            
+            --font-h1: clamp(2rem, 5vw, 3.5rem);
+            --font-h2: clamp(1.75rem, 4vw, 2.5rem);
+            --font-h3: clamp(1.25rem, 3vw, 1.75rem);
+            --font-p: clamp(0.95rem, 2vw, 1.1rem);
+        }
+
+        .text-primary{
+            color: var(--primary-color) !important;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+        textarea {
+            resize: none;
+        }
+        section{
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* --- Typography --- */
+        h1 { font-size: var(--font-h1); font-weight: 700; }
+        h2 { font-size: var(--font-h2); font-weight: 700; margin-bottom: 30px; }
+        h3 { font-size: var(--font-h3); font-weight: 600; }
+        p { font-size: var(--font-p); line-height: 1.6; color: var(--text-light); }
+
+        img{
+            width: 100%;
+        }
+
+        /* --- Components --- */
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: #fff;
+        }
+        
+        /* WhatsApp Button Style for Form */
+        .btn-whatsapp-form {
+            background-color: #25d366;
+            color: white;
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border: none;
+            transition: all 0.3s;
+        }
+        .btn-whatsapp-form:hover {
+            background-color: #128C7E;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .section-padding {
+            padding-top: var(--spacer-lg);
+            padding-bottom: var(--spacer-lg);
+        }
+
+        /* --- Navigation --- */
+        .navbar {
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            padding: 12px 0;
+            /* overflow-y: auto; */
+        }
+        .navbar-brand {
+            display: inline-block;
+            width: 130px;
+            padding: 0;
+        }
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-left: 1rem;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--secondary-color);
+        }
+        .heroSwiper {
+            min-height: fit-content !important;
+        }
+
+        /* --- Hero Slider --- */
+        .hero-section {
+            position: relative;
+            height: calc(100vh - 94px);
+            min-height: fit-content;
+            width: 100%;
+            overflow: hidden;
+        }
+        .swiper-slide {
+            background-size: cover;
+            background-position: center;
+            height: 100%;
+            min-height: fit-content;
+            position: relative;
+        }
+        
+        .hero-section .swiper-slide::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6); 
+            z-index: 1;
+        }
+        .heroSwiper .swiper-wrapper{
+            min-height: fit-content;
+            padding-top: 94px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+        .hero-content h1 { color: #fff; margin-bottom: 1rem; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+        .hero-content p { color: rgba(255,255,255,0.9); max-width: 700px; margin-bottom: 2rem; }
+
+        /* --- Services --- */
+        .services-wrapper {
+            margin-top: -80px;
+            position: relative;
+            z-index: 10;
+        }
+        .service-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            height: 100%;
+            border-bottom: 4px solid var(--primary-color);
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom-color: var(--secondary-color);
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* --- About & Why Choose Lists --- */
+        .about-img {
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            width: 100%;
+            object-fit: cover;
+        }
+        .feature-list li {
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: flex-start;
+            font-size: 1.05rem;
+        }
+        .feature-list i {
+            color: var(--secondary-color);
+            margin-right: 15px;
+            font-size: 1.2rem;
+            margin-top: 4px;
+            flex-shrink: 0; 
+        }
+
+        /* --- Stats Section --- */
+        .stats-section {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 4rem 0;
+        }
+        .stat-item h2 {
+            font-size: 3.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.2rem;
+            font-weight: 800;
+        }
+        .stat-item p {
+            color: #fff;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+        .overcard{
+            overflow-y: visible !important;
+        }
+        .services-section .row {
+        overflow: visible !important;
+        }
+        .overcard,
+        .overcard * {
+            overflow: visible !important;
+        }
+
+
+        /* --- FAQ Accordion --- */
+        .accordion-item {
+            border: none;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-radius: 8px !important;
+            overflow: hidden;
+        }
+        .accordion-button {
+            font-weight: 600;
+            color: var(--primary-color);
+            background-color: #fff;
+            box-shadow: none !important;
+            padding: 1.2rem;
+        }
+        .accordion-button:not(.collapsed) {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+        .accordion-button:not(.collapsed)::after {
+            filter: brightness(0) invert(1);
+        }
+        .accordion-body {
+            background-color: #fcfcfc;
+            color: var(--text-light);
+            padding: 1.5rem;
+        }
+
+        /* --- Testimonials --- */
+        .testimonial-section {
+            background-color: var(--accent-bg);
+        }
+        .testimonial-card {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin: 20px;
+            position: relative;
+            z-index: 5;
+        }
+        .stars { color: #f39c12; margin-bottom: 1rem; }
+        .client-name { font-weight: 700; color: var(--primary-color); margin-top: 1rem; display: block;}
+
+        /* --- Contact --- */
+
+        .contact-icon {
+            background: var(--primary-color);
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        .form-control, .form-select {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #e0e0e0;
+            background: #fff;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(13, 46, 92, 0.15);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #111;
+            color: #fff;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        .copyright a{
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s ease-in-out;
+        }
+        .copyright a:hover{
+            color: var(--secondary-color);
+        }
+
+        /* --- Floating WhatsApp --- */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #1ebe57;
+            color: #fff;
+        }
+
+        /* --- Toast Notification --- */
+        .toast-container {
+            z-index: 9999;
+        }
+
+        /* --- Mobile Adjustments --- */
+        @media (max-width: 991px) {
+            .section-padding { padding-top: 4rem; padding-bottom: 4rem; }
+            .services-wrapper { margin-top: 2rem; }
+            .feature-list-col { width: 100%; margin-bottom: 1rem; }
+            .whatsapp-float { width: 50px; height: 50px; font-size: 24px; bottom: 20px; right: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top" >
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="images/prakashLogo.webp" alt="Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title fw-bold">Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+                        <li class="nav-item"><a class="nav-link btn btn-primary text-white ms-lg-3 px-4" href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="swiper heroSwiper h-100">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80');">
+                    <div class="hero-content" data-aos="zoom-in" data-aos-duration="1000">
+                        <h1>Expert Financial Guidance</h1>
+                        <p>Trusted Chartered Accountants in Vadodara providing comprehensive Audit, Taxation, and Financial Services.</p>
+                        <a href="#contact" class="btn btn-primary btn-lg mt-3">Book Consultation</a>
+                    </div>
+                </div>
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80');">
+                    <div class="hero-content" data-aos="zoom-in" data-aos-duration="1000">
+                        <h1>Taxation Simplified</h1>
+                        <p>We handle GST, Income Tax, and TDS returns so you can focus on growing your business.</p>
+                        <a href="#services" class="btn btn-primary btn-lg mt-3">Our Services</a>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <section id="services" class="services-wrapper pb-5 p-4">
+        <div class="container">
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-lg-3 overcard" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card text-center">
+                        <i class="fas fa-file-invoice-dollar service-icon"></i>
+                        <h3>GST Returns</h3>
+                        <p>Accurate and timely filing of Goods and Services Tax returns to ensure complete compliance.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 overcard" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card text-center">
+                        <i class="fas fa-calculator service-icon"></i>
+                        <h3>Income Tax</h3>
+                        <p>Strategic income tax planning and return filing for individuals and corporate entities.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 overcard" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card text-center">
+                        <i class="fas fa-search-dollar service-icon"></i>
+                        <h3>Auditing</h3>
+                        <p>Comprehensive internal and economic audit services to verify financial accuracy.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 overcard" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card text-center">
+                        <i class="fas fa-briefcase service-icon"></i>
+                        <h3>TDS Returns</h3>
+                        <p>Hassle-free management of Tax Deducted at Source (TDS) returns and documentation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80" alt="Office Team" class="about-img">
+                </div>
+                <div class="col-lg-6 ps-lg-5" data-aos="fade-left">
+                    <h2 class="text-primary">About Prakash Prajapati & Associates</h2>
+                    <p class="lead fw-bold text-dark mb-3">A reputable financial service company based in Subhanpura, Vadodara.</p>
+                    <p class="mb-4">With a strong focus on providing high-quality financial services, our firm has established itself as a trusted advisor for businesses and individuals. Located conveniently near Daksha Apartment on High Tension Road.</p>
+                    
+                    <div class="row">
+                        <div class="col-sm-6 col-12">
+                            <ul class="list-unstyled feature-list">
+                                <li><i class="fas fa-check-circle"></i> Experienced Team</li>
+                                <li><i class="fas fa-check-circle"></i> Timely Delivery</li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-6 col-12">
+                            <ul class="list-unstyled feature-list">
+                                <li><i class="fas fa-check-circle"></i> Transparent Fees</li>
+                                <li><i class="fas fa-check-circle"></i> 5-Star Rated</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section section-padding text-center" id="counter-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0 stat-item" data-aos="zoom-in">
+                    <h2 class="counter" data-target="10">0</h2>
+                    <p>Years Experience</p>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0 stat-item" data-aos="zoom-in" data-aos-delay="100">
+                    <h2 class="counter" data-target="500">0</h2>
+                    <p>Happy Clients</p>
+                </div>
+                <div class="col-md-4 stat-item" data-aos="zoom-in" data-aos-delay="200">
+                    <h2 class="counter" data-target="71">0</h2>
+                    <p>5-Star Reviews</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+                    <h2>Why Choose Us?</h2>
+                    <p class="mb-4">We act not just as accountants, but as strategic partners in your growth.</p>
+                    <ul class="list-unstyled feature-list">
+                        <li><i class="fas fa-check-circle"></i> <div><strong>Reputation:</strong> Built on trust and excellence.</div></li>
+                        <li><i class="fas fa-check-circle"></i> <div><strong>Expertise:</strong> Deep knowledge of GST & Audits.</div></li>
+                        <li><i class="fas fa-check-circle"></i> <div><strong>Convenience:</strong> Easy accessibility in Subhanpura.</div></li>
+                        <li><i class="fas fa-check-circle"></i> <div><strong>Client-Centric:</strong> Personalized solutions.</div></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    What services do you offer?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We offer GST Returns, TDS Returns, Income Tax Returns, Company Registration, and general financial consultancy.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    What are your working hours?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We are open Monday to Saturday from 10:00 AM to 7:00 PM. We are closed on Sundays.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Where are you located?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We are located at A/12, First Floor, Shraddha Society, Near Daksha Apartment, High Tension Road, Subhanpura, Vadodara.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="section-padding testimonial-section text-center">
+        <div class="container">
+            <h2 class="mb-5" data-aos="fade-up">What Our Clients Say</h2>
+            <div class="swiper testimonialSwiper" data-aos="fade-up" data-aos-delay="200">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p>"Excellent service! They handled my GST returns professionally. The team is very knowledgeable and responsive."</p>
+                            <span class="client-name">- Rehan</span>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p>"Best CA firm in Subhanpura. Very transparent with their work and highly reliable for tax planning."</p>
+                            <span class="client-name">- Local Business Owner</span>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p>"The staff is polite and the location is easy to find. Highly recommended for financial audits."</p>
+                            <span class="client-name">- Satisfied Client</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination mt-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-5 mb-lg-0 contactPart" data-aos="fade-right">
+                    <div class="wrapForm">
+                        <h2>Get In Touch</h2>
+                    <p class="mb-4">Book a consultation or ask a query directly via WhatsApp.</p>
+                    
+                    <form id="whatsappForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="text" id="wName" class="form-control" placeholder="Your Name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="tel" id="wPhone" class="form-control" placeholder="Phone Number" required>
+                            </div>
+                            <div class="col-md-12">
+                                <input type="email" id="wEmail" class="form-control" placeholder="Email Address (Optional)">
+                            </div>
+                            <div class="col-12">
+                                <select id="wService" class="form-select">
+                                    <option value="General Inquiry" selected>Select Service</option>
+                                    <option value="GST Returns">GST Returns</option>
+                                    <option value="Income Tax">Income Tax</option>
+                                    <option value="Auditing">Auditing</option>
+                                    <option value="TDS Returns">TDS Returns</option>
+                                    <option value="Company Registration">Company Registration</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <textarea id="wMessage" class="form-control" rows="3" placeholder="Describe your requirement..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-whatsapp-form w-100">
+                                    <i class="fab fa-whatsapp me-2"></i> Send Inquiry via WhatsApp
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 ps-lg-5" data-aos="fade-left">
+                    <h2>Contact Information</h2>
+                    <div class="contact-info-item mt-4 d-flex align-items-start mb-4">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h5>Address</h5>
+                            <p>A/12, First Floor, Shraddha Society,<br>Near Daksha Apartment, High Tension Road,<br>Subhanpura, Vadodara - 390023, Gujarat</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item d-flex align-items-start mb-4">
+                        <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div>
+                            <h5>Phone</h5>
+                            <p><a href="tel:+918000804886" class="text-decoration-none text-muted">+91 80008 04886</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item d-flex align-items-start mb-4">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h5>Opening Hours</h5>
+                            <p>Mon - Sat: 10:00 AM - 7:00 PM<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+
+                    <div class="ratio ratio-16x9 mt-4 shadow rounded overflow-hidden">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.0664879287514!2d73.1596!3d22.3134!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDE4JzQ4LjIiTiA3M8KwMDknMzQuNiJF!5e0!3m2!1sen!2sin!4v1631234567890!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="copyright">
+        <div class="container">
+            <p class="mb-2">© 2026 Prakash Prajapati & Associates. All Rights Reserved.</p>
+            <small>Designed with <i class="fas fa-heart text-danger"></i> from <a target="_blank" href="https://shriiitrackingsolution.in/">Shriii&nbsp;Tracking&nbsp;Solution</a></small>
+        </div>
+    </footer>
+
+    <a href="#" class="whatsapp-float" id="floatWhatsappBtn" target="_blank" data-aos="fade-left" data-aos-offset="100">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header bg-success text-white">
+                <i class="fab fa-whatsapp me-2"></i>
+                <strong class="me-auto">Success</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">
+                Opening WhatsApp to send your inquiry...
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+    // --- 1. Utility: Debounce Function (Prevents performance issues on resize) ---
+    function debounce(func, wait) {
+        let timeout;
+        return function(...args) {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => func.apply(this, args), wait);
+        };
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        
+        // --- 2. Configuration & State ---
+        const CONFIG = {
+            PHONE: "918000804886", // CA's number
+            DEFAULT_MSG: "Hello, I would like to inquire about your services."
+        };
+
+        // State variables
+        let isFormSubmitting = false;
+        let isMobile = false; 
+
+        // Function to determine Mobile State (User Agent OR Screen Width)
+        const checkMobileState = () => {
+            const isSmallScreen = window.innerWidth < 992; // Bootstrap lg breakpoint
+            const isMobileUA = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            return isSmallScreen || isMobileUA;
+        };
+
+        // --- 3. Initialize Libraries ---
+        // Initialize AOS
+        if (typeof AOS !== 'undefined') {
+            AOS.init({ duration: 800, once: true, offset: 100 });
+        }
+
+        // Initialize Swipers
+        new Swiper(".heroSwiper", {
+            loop: true, autoplay: { delay: 4000 }, effect: "fade",
+            pagination: { el: ".swiper-pagination", clickable: true },
+        });
+
+        new Swiper(".testimonialSwiper", {
+            slidesPerView: 1, spaceBetween: 30, loop: true, autoplay: { delay: 5000 },
+            pagination: { el: ".swiper-pagination", clickable: true },
+            breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } },
+        });
+
+        // --- 4. Counter Animation Logic ---
+        const counterSection = document.getElementById('counter-section');
+        const counters = document.querySelectorAll('.counter');
+        let hasAnimated = false;
+
+        const animateCounter = (counter) => {
+            const target = +counter.getAttribute('data-target');
+            const duration = 2000;
+            const startTime = performance.now();
+
+            const updateCount = (currentTime) => {
+                const elapsedTime = currentTime - startTime;
+                const progress = Math.min(elapsedTime / duration, 1);
+                const easeOutQuad = (t) => t * (2 - t);
+                const currentCount = Math.floor(easeOutQuad(progress) * target);
+                
+                counter.innerText = currentCount + (progress === 1 ? "+" : "");
+
+                if (progress < 1) requestAnimationFrame(updateCount);
+                else counter.innerText = target + "+";
+            };
+            requestAnimationFrame(updateCount);
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !hasAnimated) {
+                counters.forEach(counter => animateCounter(counter));
+                hasAnimated = true;
+            }
+        }, { threshold: 0.5 });
+        
+        if(counterSection) observer.observe(counterSection);
+
+        // --- 5. WhatsApp Logic (Dynamic) ---
+        
+        function getWhatsAppUrl(text) {
+            const encodedText = encodeURIComponent(text);
+            if (isMobile) {
+                // Mobile: Deep link to app
+                return `https://api.whatsapp.com/send?phone=${CONFIG.PHONE}&text=${encodedText}`;
+            } else {
+                // Desktop: Web interface
+                return `https://web.whatsapp.com/send?phone=${CONFIG.PHONE}&text=${encodedText}`;
+            }
+        }
+
+        function updateFloatingButton() {
+            const floatBtn = document.getElementById('floatWhatsappBtn');
+            if (floatBtn) {
+                floatBtn.href = getWhatsAppUrl(CONFIG.DEFAULT_MSG);
+                // If desktop, open in new tab. If mobile, let it trigger app (default behavior)
+                if (!isMobile) floatBtn.target = "_blank";
+                else floatBtn.removeAttribute('target');
+            }
+        }
+
+        // --- 6. Resize Handler (Debounced) ---
+        const handleResize = () => {
+            const wasMobile = isMobile;
+            isMobile = checkMobileState();
+
+            // Only update DOM if state actually changed
+            if (wasMobile !== isMobile) {
+                console.log("Device state changed. Mobile:", isMobile);
+                updateFloatingButton();
+            }
+        };
+
+        // Attach Debounced Resize Listener (Waits 250ms)
+        window.addEventListener('resize', debounce(handleResize, 250));
+
+        // Initial Check
+        isMobile = checkMobileState();
+        updateFloatingButton();
+
+        // --- 7. Form Handling with Submission Lock ---
+        const form = document.getElementById('whatsappForm');
+        
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // LOCK: Stop if already submitting
+                if (isFormSubmitting) return;
+                isFormSubmitting = true;
+
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalBtnText = submitBtn.innerHTML;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+                // Gather Data
+                const name = document.getElementById('wName').value;
+                const phone = document.getElementById('wPhone').value;
+                const email = document.getElementById('wEmail').value || "Not provided";
+                const service = document.getElementById('wService').value;
+                const msg = document.getElementById('wMessage').value;
+
+                const text = `*New Inquiry via Website*%0A------------------%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Email:* ${email}%0A*Service Interest:* ${service}%0A*Message:* ${msg}`;
+
+                // Show Toast
+                const toastEl = document.getElementById('liveToast');
+                if (toastEl) {
+                    const toast = new bootstrap.Toast(toastEl);
+                    toast.show();
+                }
+
+                setTimeout(() => {
+                    const url = getWhatsAppUrl(decodeURIComponent(text));
+                    window.open(url, '_blank');
+                    
+                    form.reset();
+                    
+                    // UNLOCK
+                    isFormSubmitting = false;
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnText;
+                }, 1500); 
+            });
+        }
+
+        // --- 8. Mobile Navbar Auto-Close ---
+        const navLinks = document.querySelectorAll('.nav-link');
+        const offcanvasNavbar = document.getElementById('offcanvasNavbar');
+        if (offcanvasNavbar) {
+            const bsOffcanvas = new bootstrap.Offcanvas(offcanvasNavbar);
+            navLinks.forEach(l => l.addEventListener('click', () => {
+                // We can reuse our checkMobileState helper or specifically check width
+                if (window.innerWidth < 992) bsOffcanvas.hide();
+            }));
+        }
+    });
+</script>
+</body>
+</html>
